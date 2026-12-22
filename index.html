@@ -3,7 +3,7 @@
 <title>Billion Park · Billion Studio</title>
 <meta name="description" content="Billion Park — Billion Studio 的 3D 城市園區：Nest UK、SafeWalk UK、Galerie Flâneur、Moodlogue Music、Billion Apps 和 Webward。">
 <meta name="theme-color" content="#0b1226">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&family=Orbitron:wght@700;900&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* Layout: one self-contained campus (sculpted HQ tower in a central park + 4 satellite buildings), orbit camera; sky follows UK solar position and a weather switch (default rain); HTML tags float over each building; info card slides up from the bottom */
 :root {
@@ -138,8 +138,8 @@ canvas { display: block; touch-action: none; }
 </div>
 <div id="fallback">無法載入 3D 場景，請檢查網絡後重新整理。</div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <script>
 // ===== 在這裡改網址 / 名稱 =====
 const COMPANIES = [
