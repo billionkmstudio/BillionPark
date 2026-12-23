@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Billion Park · Billion Studio</title>
 <meta name="description" content="Billion Park — Billion Studio 的 3D 城市園區：Nest UK、SafeWalk UK、Galerie Flâneur、Moodlogue Music、Billion Apps 和 Webward。">
 <meta name="theme-color" content="#0b1226">
@@ -123,7 +123,7 @@ canvas { display: block; touch-action: none; }
   <div class="hint">拖曳旋轉<br>雙指縮放<br>點大樓進入網站</div>
 </div>
 <div id="tags"></div>
-<footer class="foot">© 2026 Billion Studio · v1.2 · <a href="mailto:info@billionstudio.app">info@billionstudio.app</a></footer>
+<footer class="foot">© 2026 Billion Studio · v1.4 · <a href="mailto:info@billionstudio.app">info@billionstudio.app</a></footer>
 <div class="card" id="card" role="dialog" aria-live="polite">
   <div class="card-in">
     <div class="card-txt">
@@ -146,7 +146,7 @@ const COMPANIES = [
   { id: "hq",       name: "Billion Studio",  desc: "總部大樓，Billion Studio 主站。",     url: "https://billionstudio.co.uk",              color: "#9db4ff" },
   { id: "nest",     name: "Nest UK",         desc: "免費英國地區探索：輸入地址或郵編，查看治安、水浸風險、學校、交通（含即時巴士）和周邊設施。",       url: "https://nestuk.co.uk",                     color: "#5ee0d0", x: 72, z: 70 },
   { id: "safewalk", name: "SafeWalk UK",    desc: "夜晚步行路線安全評分，結合英國罪案數據、街燈、CCTV 和安全地點。", url: "https://www.safewalkuk.app", color: "#ff6b8a", x: -108, z: 0 },
-  { id: "gallery",  name: "Galerie Flâneur", desc: "瀏覽器 3D 虛擬藝廊。",                url: "https://galerieflaneur.art",               color: "#f2b84b", x: -72, z: 70 },
+  { id: "gallery",  name: "Galerie Flâneur", desc: "瀏覽器 3D 虛擬藝廊。",                url: "https://galerieflaneur.art",               color: "#f2b84b", x: -72, z: 66, rot: 0, rect: [56, 28] },
   { id: "music",    name: "Moodlogue Music", desc: "YouTube 音樂頻道，Billion Studio 旗下。", url: "https://www.youtube.com/@MoodlogueMusic", color: "#f4a98a", x: 62, z: -70 },
   { id: "apps",     name: "Billion Apps",    desc: "Billion Studio 的工具大樓，每一層一個工具，點下面的名稱直接前往。", url: "https://billionstudio.app", color: "#b48cff", x: -62, z: -70, keep: 24,
     apps: [
@@ -155,7 +155,8 @@ const COMPANIES = [
       { name: "Codez",     note: "密碼 · QR · 條碼", url: "https://codez.billionstudio.app",     color: "#f2b84b" },
       { name: "Pagez",     note: "瀏覽器 PDF 編輯", url: "https://pagez.billionstudio.app",     color: "#6aa8ff" },
       { name: "Drivez",    note: "駕駛疲倦監測器", url: "https://drivez.billionstudio.app",    color: "#9be564" },
-      { name: "Homestash", note: "家用倉庫系統", url: "https://homestash.billionstudio.app", color: "#ff9ad5" }
+      { name: "Homestash", note: "家用倉庫系統", url: "https://homestash.billionstudio.app", color: "#ff9ad5" },
+      { name: "Greetingz", note: "線上賀卡", url: "https://greetingz.billionstudio.app", color: "#ff8f5e" }
     ] },
   { id: "webward",  name: "Webward",         desc: "Cyber Security 業務：網站安全檢查，守住你的網站。（獨立屋）", url: "https://webward.co.uk", color: "#4fe8a0", x: -28, z: 74, keep: 11 }
 ];
@@ -746,16 +747,18 @@ const FOUNTAIN = { x: 30, z: 70 }; // 音樂噴泉位置
     safewalk: { topY: 40, focus: 66, fy: 14, size: 24, ringR: 14.6, lightY: 8 },
     gallery: { topY: 19, focus: 70, fy: 6, size: 30, ringR: 14.6, lightY: 8 },
     music: { topY: 36, focus: 72, fy: 10, size: 34, ringR: 17, plazaR: 17, lightY: 10 },
-    apps: { topY: 52, focus: 90, fy: 17, size: 36, ringR: 16.2, plazaR: 15, lightY: 10 },
+    apps: { topY: 58, focus: 98, fy: 19, size: 36, ringR: 16.2, plazaR: 15, lightY: 10 },
     webward: { topY: 17, focus: 40, fy: 5, size: 14, ringR: 8.2, plazaR: 7.5, lightY: 5 }
   };
+  function rrectShape(w, d, r) { const x = w / 2, y = d / 2, sh = new THREE.Shape(); sh.moveTo(-x + r, -y); sh.lineTo(x - r, -y); sh.quadraticCurveTo(x, -y, x, -y + r); sh.lineTo(x, y - r); sh.quadraticCurveTo(x, y, x - r, y); sh.lineTo(-x + r, y); sh.quadraticCurveTo(-x, y, -x, y - r); sh.lineTo(-x, -y + r); sh.quadraticCurveTo(-x, -y, -x + r, -y); return sh; }
+  function rrectRing(w, d, t, r) { const sh = rrectShape(w, d, r); sh.holes.push(rrectShape(w - 2 * t, d - 2 * t, Math.max(r - t, 0.5))); return new THREE.ShapeGeometry(sh); }
   const accents = [];
   COMPANIES.forEach(co => {
     const grp = builders[co.id](), gg = geo[co.id];
     let x = 0, z = 0;
     if (co.id !== "hq") {
-      x = co.x; z = co.z; grp.rotation.y = Math.atan2(-x, -z);
-      const plaza = new THREE.Mesh(new THREE.CircleGeometry(gg.plazaR || 15, 56), snowy(L(0xb4afa5))); plaza.rotation.x = -Math.PI / 2; plaza.position.set(x, 0.06, z); plaza.receiveShadow = true; world.add(plaza);
+      x = co.x; z = co.z; grp.rotation.y = co.rot !== undefined ? co.rot : Math.atan2(-x, -z);
+      const plaza = new THREE.Mesh(co.rect ? new THREE.ShapeGeometry(rrectShape(co.rect[0], co.rect[1], 4)) : new THREE.CircleGeometry(gg.plazaR || 15, 56), snowy(L(0xb4afa5))); plaza.rotation.x = -Math.PI / 2; plaza.position.set(x, 0.06, z); plaza.receiveShadow = true; world.add(plaza);
     } else grp.rotation.y = Math.PI;
     grp.position.set(x, 0, z); world.add(grp);
     const hits = [];
@@ -764,7 +767,7 @@ const FOUNTAIN = { x: 30, z: 70 }; // 音樂噴泉位置
       if (!m.userData.noShadow) { m.castShadow = true; m.receiveShadow = true; }
       if (!m.userData.noHit) { m.userData.co = co; hits.push(m); }
     });
-    const rm = new THREE.Mesh(new THREE.RingGeometry(gg.ringR, gg.ringR + 0.9, 96), new THREE.MeshBasicMaterial({ color: co.color, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
+    const rm = new THREE.Mesh(co.rect ? rrectRing(co.rect[0] - 1, co.rect[1] - 1, 0.9, 3.4) : new THREE.RingGeometry(gg.ringR, gg.ringR + 0.9, 96), new THREE.MeshBasicMaterial({ color: co.color, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
     rm.rotation.x = -Math.PI / 2; rm.position.set(x, 0.15, z); world.add(rm);
     const pl = new THREE.PointLight(new THREE.Color(co.color), 0, 60); pl.position.set(x, gg.lightY, z); scene.add(pl); accents.push(pl);
     towers.push({ co, grp, hits, ring: rm, top: new THREE.Vector3(x, gg.topY, z), pos: new THREE.Vector3(x, gg.fy, z), focus: gg.focus, size: gg.size });
@@ -1151,4 +1154,5 @@ const FOUNTAIN = { x: 30, z: 70 }; // 音樂噴泉位置
 })();
 </script>
 
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "28dea03710b6424780aa8af69b4f2897"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
